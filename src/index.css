@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+body {
+  background-color: #FDFBF7;
+  color: #333333;
+  font-family: 'Montserrat', sans-serif;
+  zoom: 0.8;
+}
+
+h1, h2, h3, .vero-title {
+  font-family: 'Playfair Display', serif;
+}
+
+.vero-card {
+  border: none !important;
+  border-radius: 20px !important;
+  box-shadow: 0px 15px 35px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  background-color: #ffffff;
+  height: 100%;
+}
+
+.vero-card:hover {
+  transform: translateY(-5px);
+}
+
+.vero-btn-nude {
+  background-color: #D4C4B7 !important;
+  color: #333333 !important;
+  border: none !important;
+  border-radius: 30px !important;
+  padding: 12px 35px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+}
+
+.vero-btn-nude:hover {
+  background-color: #c4b0a1 !important;
+  color: #fff !important;
+}
+
+/* ============================================ */                                            
+/* NAVBAR                                       */                                              
+/* ============================================ */                                            
+                                                                                              
+.navbar-custom {                                                                              
+  background-color: var(--color-primary-dark) !important;                                     
+  backdrop-filter: blur(10px);                                                                
+  padding-top: 0.75rem !important;                                                            
+  padding-bottom: 0.75rem !important;                                                         
+}                                                                                             
+                                                                                              
+.navbar-brand-custom {                                                                        
+  font-family: 'Playfair Display', serif;                                                     
+  color: black !important;                                                                     
+  font-weight: 600 !important;                                                                
+  letter-spacing: -0.3px;                                                                     
+}                                                                                             
+                                                                                              
+.nav-link-custom {                                                                            
+  color: black !important;                                                 
+  padding-top: 1rem !important;                                                               
+  padding-bottom: 1rem !important;                                                            
+  font-weight: 400;                                                                           
+}                                                                                             
+                                                                                              
+.nav-link-custom:hover {                                                                      
+  color: #fff !important;                                                                     
+}
+
+/* Tamaño por defecto de la imagen del Navbar */
+.navbar-img-custom {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-right: 15px;
+  flex-shrink: 0; /* Evita que la imagen se aplaste si el texto es muy largo */
+}
+
+/* ============================================ */
+/* HERO RESPONSIVE (Escritorio vs Móvil)        */
+/* ============================================ */
+
+/* 1. Diseño por defecto para Escritorio (Pantallas grandes) */
+.vero-hero {
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+  position: relative;
+   background-color: #FDFBF7;
+  /* El diseño lujoso de doble imagen que teníamos */
+  background-image: url('/LogoPsico.png'), linear-gradient(rgba(253, 251, 247, 0.4), rgba(253, 251, 247, 0.4)), url('/PsicoIA.png');
+  background-size: 300px auto, auto, contain;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: right, center, left bottom;
+  background-blend-mode: multiply, normal, normal;
+}
+
+/* ============================================ */
+/* TABLET RESPONSIVE (iPad Vertical - 768px a 991px) */
+/* ============================================ */
+@media (min-width: 768px) and (max-width: 991px) {
+  
+  /* Hero a escala miniatura para mantener las dos imágenes */
+  .vero-hero {
+    background-size: 200px auto, auto, contain !important; 
+    padding: 60px 0 !important;
+    min-height: 40vh;
+  }
+  .vero-hero .display-3 {
+    font-size: 2.2rem !important;
+  }
+  .vero-hero .lead {
+    font-size: 1rem !important;
+  }
+
+  /* Tarjetas de servicios ajustadas para que no se rompan las letras */
+  .vero-card {
+    padding: 1rem !important;
+  }
+  .vero-card h3 {
+    font-size: 1.1rem !important;
+  }
+  .vero-card p, 
+  .vero-card div {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  /* Botones miniatura (Evita "Presotera-pia" o "Mas info-rma-ción") */
+  .vero-card .btn {
+    font-size: 0.7rem !important;
+    padding: 8px 12px !important;
+    white-space: nowrap !important; /* CRÍTICO: Prohíbe el salto de línea en botones */
+  }
+
+  /* 🚀 NUEVO: Navbar liberado para iPad */
+  .nav-brand-wrapper {
+    flex: 1; /* Le dice que tome todo el espacio... */
+    min-width: 0; /* ...pero le permite encogerse para no pisar al botón */
+  }
+  .navbar-img-custom {
+    width: 45px;
+    height: 45px;
+    margin-right: 10px;
+  }
+  .navbar-brand-custom {
+    font-size: 1.1rem !important;
+    white-space: nowrap !important; /* Si el texto no entra, bajará sutilmente de renglón en lugar de empujar el botón */
+    line-height: 1.2;
+  }
+
+  /* 🚀 NUEVO: Footer compacto para iPad */
+  .footer-custom {
+    padding: 3rem 0 !important;
+  }
+  .footer-custom h3 {
+    font-size: 1.2rem !important;
+  }
+  .footer-custom .btn {
+    font-size: 0.85rem !important;
+    padding: 8px 20px !important;
+  }
+}
+
+/* ============================================ */
+/* CELULAR RESPONSIVE (Menos de 767px)          */
+/* ============================================ */
+@media (max-width: 767px) {
+  
+  /* Hero simplificado para celulares (Fondo completo y más gradiente) */
+  .vero-hero {
+    background-image: linear-gradient(rgba(253, 251, 247, 0.85), rgba(253, 251, 247, 0.85)), url('/Hero.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0; /* Un poco de respiro arriba y abajo */
+  }
+  
+  .vero-hero .display-3 {
+    font-size: 2.5rem;
+  }
+
+  /* Tarjetas de servicios ajustadas para que no se rompan las letras */
+  .vero-card {
+    padding: 1rem !important;
+  }
+  .vero-card h3 {
+    font-size: 1.1rem !important;
+  }
+  .vero-card p, 
+  .vero-card div {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  /* Botones miniatura (Evita "Presotera-pia" o "Mas info-rma-ción") */
+  .vero-card .btn {
+    font-size: 0.7rem !important;
+    padding: 8px 12px !important;
+    white-space: nowrap !important; /* CRÍTICO: Prohíbe el salto de línea en botones */
+  }
+
+  /* 🚀 NUEVO: Navbar controlado para Celulares */
+  .nav-brand-wrapper {
+    max-width: 75%; /* Limitamos el espacio para que no empuje el botón de hamburguesa */
+  }
+  .navbar-img-custom {
+    width: 45px;
+    height: 45px;
+    margin-right: 10px;
+  }
+  .navbar-brand-custom {
+    font-size: 1.1rem !important;
+    white-space: nowrap;
+    overflow: hidden; /* Esto aplica los puntos suspensivos solo en celular */
+    text-overflow: ellipsis; 
+  }
+
+  .navbar-toggler {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  
+}
+
+/* =========================================
+   Efectos Hover para Especialidades y Síntomas
+   ========================================= */
+
+  /* Pastillas de Especialidades */
+  .hover-especialidad {
+    background-color: #FAF8F5;
+    border-color: #E6DCCF;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .hover-especialidad:hover {
+    background-color: #E6DCCF; /* Oscurece un poco el fondo */
+    transform: translateY(-4px); /* Se eleva */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08); /* Sombra suave */
+  }
+
+  /* Barras de Síntomas */
+  .hover-sintoma {
+    background-color: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .hover-sintoma:hover {
+    background-color: rgba(0, 0, 0, 0.4); /* Se oscurece un poco más */
+    border-color: rgba(255, 255, 255, 0.25); /* Resalta el borde */
+    transform: translateX(10px); /* Se desplaza hacia la derecha */
+  }
